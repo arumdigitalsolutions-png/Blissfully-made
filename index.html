@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blissfully Made | Balloon Decor &amp; Gift Packages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-lilac: #f5e6ff;
+      --bg-card: #ffffff;
+      --bg-soft: #fbf4ff;
+      --berry: #c92a67;
+      --berry-dark: #8e1745;
+      --plum: #5b2c83;
+      --ink: #23162b;
+      --ink-muted: #685575;
+      --border: #e5c6f7;
+      --radius: 18px;
+      --shadow: 0 12px 28px rgba(91, 44, 131, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(201, 42, 103, 0.14), transparent 45%),
+        radial-gradient(circle at top left, rgba(91, 44, 131, 0.12), transparent 45%),
+        var(--bg-lilac);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: 108px;
+    }
+
+    .topbar {
+      background: var(--plum);
+      color: #f9efff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 8px 14px;
+    }
+
+    header {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 22px 14px 12px;
+      text-align: center;
+    }
+
+    .logo-frame {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid var(--berry);
+      box-shadow: var(--shadow);
+      background: var(--bg-card);
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.05rem;
+      font-weight: 700;
+      color: var(--berry);
+      line-height: 1.05;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--plum);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 14px 24px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-head span {
+      font-size: 0.74rem;
+      color: var(--plum);
+      font-weight: 700;
+    }
+
+    /* Strict 2-items-per-row Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--berry);
+      transform: translateY(-2px);
+    }
+
+    .img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* Price ABOVE Item Title */
+    .price-now {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--berry);
+      margin-bottom: 3px;
+    }
+
+    .item-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.28;
+      margin-bottom: 4px;
+    }
+
+    .item-meta {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .pkg-select {
+      width: 100%;
+      background: var(--bg-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 8px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .pkg-select:focus {
+      border-color: var(--berry);
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .btn-add {
+      width: 100%;
+      background: linear-gradient(135deg, var(--berry), var(--berry-dark));
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add:hover {
+      filter: brightness(1.06);
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--berry);
+      border-radius: 11px;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover {
+      background: rgba(201, 42, 103, 0.12);
+    }
+
+    .qty-val {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* Price List & Booking Info Card */
+    .info-card {
+      margin-top: 20px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--berry);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .info-block {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .info-block h4 {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--plum);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .info-block ul {
+      list-style: none;
+      font-size: 0.76rem;
+      color: var(--ink);
+    }
+
+    .info-block li {
+      margin-bottom: 4px;
+    }
+
+    .policy-note {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      background: var(--bg-soft);
+      border-left: 3px solid var(--berry);
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+
+    .sheet-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .sheet-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--plum);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .sheet-btn.active {
+      background: var(--plum);
+      color: #fff;
+      border-color: var(--plum);
+    }
+
+    .sheet-preview {
+      display: none;
+      margin-top: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .sheet-preview.open {
+      display: block;
+    }
+
+    .sheet-preview img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Fixed Bottom Oval Order Bag Bubble */
+    .bag-bubble {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--plum);
+      color: #fff;
+      border: 2px solid var(--berry);
+      border-radius: 999px;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: 0 12px 30px rgba(35, 22, 43, 0.34);
+      cursor: pointer;
+      z-index: 90;
+      white-space: nowrap;
+      transition: transform 0.2s ease;
+    }
+
+    .bag-bubble:hover {
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    .bag-count {
+      background: var(--berry);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    .bag-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .bag-total {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #ffd6e7;
+      padding-left: 8px;
+      border-left: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    /* Bag Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 22, 43, 0.62);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    @media (min-width: 600px) {
+      .modal-bg {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-sheet {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px 24px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 600px) {
+      .modal-sheet {
+        border-radius: 22px;
+        border: 1.5px solid var(--border);
+      }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bag-items {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+    }
+
+    .bag-row {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bag-row-title {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .bag-row-sub {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .bag-row-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mini-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .subtotal-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sub-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+
+    .sub-line.total {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--berry-dark);
+      padding-top: 6px;
+      margin-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-wa {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #1a7f42;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 13px;
+      border-radius: 12px;
+    }
+
+    .btn-wa:hover {
+      background: #146635;
+    }
+
+    .btn-copy {
+      background: var(--bg-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 11px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">Blissfully Made • Balloon Decor &amp; Gift Packages</div>
+
+  <header>
+    <div class="logo-frame">
+      <img src="IMG_4994.jpg" alt="Blissfully Made Logo" />
+    </div>
+    <h1 class="brand-name">Blissfully Made</h1>
+    <div class="brand-sub">Balloon Decor For Every Occasion</div>
+  </header>
+
+  <main class="container">
+    <div class="section-head">
+      <h2>Signature Gift &amp; Balloon Options</h2>
+      <span>Choose package &amp; add</span>
+    </div>
+
+    <section class="grid-2" id="catalogGrid"></section>
+
+    <section class="info-card">
+      <h3>Packages &amp; Ordering Info</h3>
+      <div class="info-grid">
+        <div class="info-block">
+          <h4>Balloon Box Packages</h4>
+          <ul>
+            <li><strong>Pkg 1 (Empty Box):</strong> Small R220 • Medium R240 • Large R260</li>
+            <li><strong>Pkg 2 (With Treats, No Alcohol):</strong> R400</li>
+            <li><strong>Pkg 3 (With Treats &amp; Alcohol):</strong> From R450</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>Exam Care Packages</h4>
+          <ul>
+            <li><strong>Standard Package 1:</strong> R450</li>
+            <li><strong>Standard Package 2:</strong> R650</li>
+            <li><strong>Luxury Package:</strong> R750</li>
+            <li><strong>Cup Add-On:</strong> R80/R100 by design</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="policy-note">
+        <strong>Booking &amp; Policies:</strong> Place orders 4–5 days in advance (emergency orders at an extra fee). A 50% non-refundable deposit secures your booking. Delivery (fee applies) or collection available.
+      </div>
+
+      <div class="sheet-toggles">
+        <button type="button" class="sheet-btn" onclick="toggleSheet('IMG_4990.jpg', this)">View Box Price List</button>
+        <button type="button" class="sheet-btn" onclick="toggleSheet('IMG_4991.jpg', this)">View Exam Price List</button>
+        <button type="button" class="sheet-btn" onclick="toggleSheet('IMG_4992.jpg', this)">View Gift Overview</button>
+        <button type="button" class="sheet-btn" onclick="toggleSheet('IMG_4993.jpg', this)">View Business Policies</button>
+      </div>
+      <div class="sheet-preview" id="sheetPreview">
+        <img id="sheetPreviewImg" src="" alt="Blissfully Made Info Sheet" />
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Oval Order Bag Bubble -->
+  <button type="button" class="bag-bubble" id="openBagBtn">
+    <span class="bag-count" id="bagCount">0</span>
+    <span class="bag-label">Order Bag</span>
+    <span class="bag-total" id="bagTotal">R0</span>
+  </button>
+
+  <!-- Order Bag Modal -->
+  <div class="modal-bg" id="bagModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Blissfully Made Bag</h3>
+        <button type="button" class="close-btn" id="closeBagBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="bag-items" id="bagItems"></div>
+
+      <div class="subtotal-box">
+        <div class="sub-line">
+          <span>Items</span>
+          <span id="modalQty">0</span>
+        </div>
+        <div class="sub-line total">
+          <span>Subtotal</span>
+          <span id="modalSubtotal">R0</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <a href="https://wa.me/27767946247" target="_blank" rel="noopener" class="btn-wa" id="waBtn">
+          Send on WhatsApp
+        </a>
+        <button type="button" class="btn-copy" id="copyBtn">Copy Order Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "27767946247";
+
+    const PACKAGE_OPTIONS = [
+      { label: "Pkg 1: Small Empty Box (R220)", price: 220 },
+      { label: "Pkg 1: Medium Empty Box (R240)", price: 240 },
+      { label: "Pkg 1: Large Empty Box (R260)", price: 260 },
+      { label: "Pkg 2: Box + Treats, No Alcohol (R400)", price: 400 },
+      { label: "Pkg 3: Box + Treats & Alcohol (From R450)", price: 450 },
+      { label: "Exam Standard Pkg 1 (R450)", price: 450 },
+      { label: "Exam Standard Pkg 2 (R650)", price: 650 },
+      { label: "Exam Luxury Pkg (R750)", price: 750 }
+    ];
+
+    const ITEMS = [
+      {
+        id: "graduation",
+        title: "Graduation",
+        defaultIdx: 3,
+        meta: "Custom balloon & gift styling",
+        image: "IMG_4987.jpg"
+      },
+      {
+        id: "happy-birthday",
+        title: "Happy Birthday",
+        defaultIdx: 3,
+        meta: "Custom balloon & treat box",
+        image: "IMG_4988.jpg"
+      },
+      {
+        id: "exam-care-package",
+        title: "Exam Care Package",
+        defaultIdx: 5,
+        meta: "Includes personalised balloon & box",
+        image: "IMG_4989.jpg"
+      }
+    ];
+
+    const chosenPkgIdx = {};
+    ITEMS.forEach((item) => {
+      chosenPkgIdx[item.id] = item.defaultIdx;
+    });
+
+    // bag keyed by `${itemId}__${pkgIdx}` -> { key, title, pkgLabel, price, qty }
+    const bag = {};
+
+    function formatZAR(amount) {
+      return "R" + Number(amount).toLocaleString("en-ZA");
+    }
+
+    function getActiveKey(itemId) {
+      return `${itemId}__${chosenPkgIdx[itemId]}`;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("catalogGrid");
+      grid.innerHTML = ITEMS.map((item) => {
+        const idx = chosenPkgIdx[item.id];
+        const pkg = PACKAGE_OPTIONS[idx];
+        const key = getActiveKey(item.id);
+        const qty = bag[key] ? bag[key].qty : 0;
+
+        const actionHtml = qty === 0
+          ? `<button type="button" class="btn-add" onclick="addSelected('${item.id}')">+ Add to Bag</button>`
+          : `<div class="qty-stepper">
+               <button type="button" class="qty-btn" onclick="stepKey('${key}', -1)">−</button>
+               <span class="qty-val">${qty}</span>
+               <button type="button" class="qty-btn" onclick="stepKey('${key}', 1)">+</button>
+             </div>`;
+
+        return `
+          <article class="card">
+            <div class="img-wrap">
+              <img src="${item.image}" alt="${item.title}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="price-now">${formatZAR(pkg.price)}</div>
+              <h3 class="item-title">${item.title}</h3>
+              <div class="item-meta">${item.meta}</div>
+              <select class="pkg-select" aria-label="Select package for ${item.title}" onchange="changePkg('${item.id}', Number(this.value))">
+                ${PACKAGE_OPTIONS.map((opt, i) => `
+                  <option value="${i}" ${i === idx ? "selected" : ""}>${opt.label}</option>
+                `).join("")}
+              </select>
+              <div class="card-footer">
+                ${actionHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.changePkg = function(itemId, idx) {
+      chosenPkgIdx[itemId] = idx;
+      renderGrid();
+    };
+
+    window.addSelected = function(itemId) {
+      const item = ITEMS.find((i) => i.id === itemId);
+      const idx = chosenPkgIdx[itemId];
+      const pkg = PACKAGE_OPTIONS[idx];
+      const key = `${itemId}__${idx}`;
+
+      if (bag[key]) {
+        bag[key].qty += 1;
+      } else {
+        bag[key] = {
+          key,
+          title: `${item.title} — ${pkg.label}`,
+          price: pkg.price,
+          qty: 1
+        };
+      }
+      renderGrid();
+      updateBagUI();
+    };
+
+    window.stepKey = function(key, delta) {
+      if (!bag[key]) return;
+      const next = bag[key].qty + delta;
+      if (next <= 0) {
+        delete bag[key];
+      } else {
+        bag[key].qty = next;
+      }
+      renderGrid();
+      updateBagUI();
+    };
+
+    window.toggleSheet = function(imgSrc, btn) {
+      const preview = document.getElementById("sheetPreview");
+      const img = document.getElementById("sheetPreviewImg");
+      const isSame = preview.classList.contains("open") && img.getAttribute("src") === imgSrc;
+
+      document.querySelectorAll(".sheet-btn").forEach((b) => b.classList.remove("active"));
+
+      if (isSame) {
+        preview.classList.remove("open");
+        img.setAttribute("src", "");
+      } else {
+        img.setAttribute("src", imgSrc);
+        preview.classList.add("open");
+        btn.classList.add("active");
+      }
+    };
+
+    function buildOrderMessage() {
+      const entries = Object.values(bag);
+      if (!entries.length) {
+        return "Hi Blissfully Made! I'd like to enquire about booking a balloon/gift package.";
+      }
+      let total = 0;
+      const lines = entries.map((e) => {
+        const lineSum = e.price * e.qty;
+        total += lineSum;
+        return `• ${e.qty}x ${e.title} — ${formatZAR(lineSum)}`;
+      });
+      return [
+        "Hi Blissfully Made! Here is my order enquiry:",
+        "",
+        ...lines,
+        "",
+        `Subtotal: ${formatZAR(total)} (50% deposit note applies)`
+      ].join("\n");
+    }
+
+    function updateBagUI() {
+      const entries = Object.values(bag);
+      let count = 0;
+      let total = 0;
+
+      entries.forEach((e) => {
+        count += e.qty;
+        total += e.qty * e.price;
+      });
+
+      document.getElementById("bagCount").textContent = count;
+      document.getElementById("bagTotal").textContent = formatZAR(total);
+      document.getElementById("modalQty").textContent = count;
+      document.getElementById("modalSubtotal").textContent = formatZAR(total);
+
+      const box = document.getElementById("bagItems");
+      if (!entries.length) {
+        box.innerHTML = `<div class="empty-msg">Your order bag is empty. Select a package on an item and tap + Add to Bag.</div>`;
+      } else {
+        box.innerHTML = entries.map((e) => `
+          <div class="bag-row">
+            <div>
+              <div class="bag-row-title">${e.title}</div>
+              <div class="bag-row-sub">${formatZAR(e.price)} each • Line: ${formatZAR(e.price * e.qty)}</div>
+            </div>
+            <div class="bag-row-ctrl">
+              <button type="button" class="mini-btn" onclick="stepKey('${e.key}', -1)">−</button>
+              <span class="qty-val">${e.qty}</span>
+              <button type="button" class="mini-btn" onclick="stepKey('${e.key}', 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("waBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildOrderMessage())}`;
+    }
+
+    const modal = document.getElementById("bagModal");
+    document.getElementById("openBagBtn").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("closeBagBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    const copyBtn = document.getElementById("copyBtn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildOrderMessage());
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = "Copy Order Summary"; }, 1800);
+      } catch (err) {
+        copyBtn.textContent = "Copy failed";
+      }
+    });
+
+    renderGrid();
+    updateBagUI();
+  </script>
+</body>
+</html>
